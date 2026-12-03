@@ -141,48 +141,17 @@ ITEM_ASSETS = {
 }
 
 RENDERS = {
-    "visual": {
-        "title": "True colour (pre-rendered)",
-        "assets": ["visual"],
-    },
     "true_color": {
         "title": "True colour (RGB)",
         "assets": ["red", "green", "blue"],
         "rescale": [[0, 3000], [0, 3000], [0, 3000]],
     },
-    "false_color": {
-        "title": "False colour (NIR, Red, Green)",
-        "assets": ["nir", "red", "green"],
-        "rescale": [[0, 4000], [0, 3000], [0, 3000]],
-    },
-    "swir": {
-        "title": "SWIR false colour (SWIR22, NIR, Red)",
-        "assets": ["swir22", "nir", "red"],
-        "rescale": [[0, 3000], [0, 4000], [0, 3000]],
-    },
     "ndvi": {
-        "title": "NDVI",
+        "title": "Normalized Difference Vegetation Index (NDVI)",
         "assets": ["nir", "red"],
-        "expression": "(b1-b2)/(b1+b2)",
+        "expression": "(nir-red)/(nir+red)",
         "rescale": [[-0.2, 0.9]],
         "colormap_name": "rdylgn",
-    },
-    "tmad": {
-        "title": "Triple MAD (SMAD, EMAD, BCMAD)",
-        "assets": ["smad", "emad", "bcmad"],
-        "rescale": [[0, 1000], [0, 3000], [0, 4000]],
-    },
-    "clear_fraction": {
-        "title": "Clear observation fraction",
-        "assets": ["clear_fraction"],
-        "rescale": [[0, 10000]],
-        "colormap_name": "viridis",
-    },
-    "count": {
-        "title": "Clear observation count",
-        "assets": ["count"],
-        "rescale": [[0, 60]],
-        "colormap_name": "viridis",
     },
 }
 
