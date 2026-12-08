@@ -1,0 +1,130 @@
+{
+  "type": "Collection",
+  "id": "dep_s2_agc",
+  "stac_version": "1.1.0",
+  "description": "Annual estimates of living aboveground vegetation carbon density for the Pacific region at 10 m resolution, in tonnes of carbon per hectare.\n\nLineage:\nA deep learning model estimates vegetation height from Sentinel-2 annual GeoMAD. The Asner et al. (2016) height-to-carbon equation converts height to carbon density. ESA WorldCover 2021 identifies eligible land, and land with NDVI below 0.3 is assigned zero. The status raster distinguishes modelled estimates, assigned zeros, water, unavailable inputs, and unknown land cover.\n\nProcessing level:\nModelled\n\nDataset type:\nModelled surface",
+  "links": [
+    {
+      "rel": "root",
+      "href": "https://stac.staging.digitalearthpacific.io/collections/dep_s2_agc",
+      "type": "application/json",
+      "title": "Aboveground Carbon (Sentinel-2, 10 m)"
+    },
+    {
+      "rel": "self",
+      "href": "https://stac.staging.digitalearthpacific.io/collections/dep_s2_agc",
+      "type": "application/json"
+    }
+  ],
+  "stac_extensions": [
+    "https://stac-extensions.github.io/item-assets/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/raster/v1.1.0/schema.json",
+    "https://stac-extensions.github.io/classification/v1.0.0/schema.json"
+  ],
+  "item_assets": {
+    "carbon": {
+      "title": "Aboveground carbon density",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "roles": [
+        "data"
+      ],
+      "raster:bands": [
+        {
+          "data_type": "float32",
+          "nodata": "nan",
+          "unit": "t C/ha"
+        }
+      ]
+    },
+    "status": {
+      "title": "Carbon estimate status",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "roles": [
+        "data"
+      ],
+      "raster:bands": [
+        {
+          "data_type": "uint8",
+          "nodata": 255,
+          "unit": "1"
+        }
+      ],
+      "classification:classes": [
+        {
+          "value": 0,
+          "description": "excluded water"
+        },
+        {
+          "value": 1,
+          "description": "unavailable inputs"
+        },
+        {
+          "value": 4,
+          "description": "modelled (including genuine zero)"
+        },
+        {
+          "value": 5,
+          "description": "unknown classification"
+        },
+        {
+          "value": 7,
+          "description": "NDVI-assumed zero"
+        }
+      ]
+    },
+    "source-items": {
+      "title": "Input STAC Items",
+      "type": "application/vnd.apache.parquet",
+      "roles": [
+        "metadata"
+      ]
+    }
+  },
+  "title": "Aboveground Carbon (Sentinel-2, 10 m)",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          100,
+          -30,
+          -100,
+          30
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2022-01-01T00:00:00Z",
+          null
+        ]
+      ]
+    }
+  },
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "aboveground carbon",
+    "carbon density",
+    "vegetation",
+    "sentinel-2"
+  ],
+  "providers": [
+    {
+      "name": "Digital Earth Pacific",
+      "roles": [
+        "producer",
+        "processor",
+        "host"
+      ],
+      "url": "https://digitalearthpacific.org"
+    }
+  ],
+  "summaries": {
+    "gsd": [
+      10
+    ],
+    "constellation": [
+      "sentinel-2"
+    ]
+  }
+}
