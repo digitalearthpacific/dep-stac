@@ -21,7 +21,7 @@ dep_s2_agc = Collection(
     ),
     extent=Extent(
         SpatialExtent([[100, -30, -100, 30]]),
-        TemporalExtent([[datetime(2022, 1, 1, tzinfo=timezone.utc), None]]),
+        TemporalExtent([[datetime(2017, 1, 1, tzinfo=timezone.utc), None]]),
     ),
     license="CC-BY-4.0",
     keywords=["aboveground carbon", "carbon density", "vegetation", "sentinel-2"],

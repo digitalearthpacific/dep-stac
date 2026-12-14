@@ -36,6 +36,7 @@ PRODUCTION_COLLECTIONS = (
     dep_ls_fc,
     dep_ls_fc_summary_annual,
     dep_s1_geomad,
+    dep_s2_agc,
     dep_s2_ammi,
     dep_s2_geomad,
     dep_s2_mangroves,
