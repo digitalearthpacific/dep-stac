@@ -43,6 +43,7 @@ PRODUCTION_COLLECTIONS = (
     dep_s2_seagrass,
     dep_s2_sdb,
     dep_s2_vegheight,
+    dep_s2s1_mrd,
     dep_s2ls_intertidal,
     dep_ls_coastlines,
 )
@@ -93,6 +94,15 @@ def render_collections(
     out_dir = Path(PROD_FOLDER) if is_prod else Path(STAGING_FOLDER)
 
     for collection in all_collections:
+        collection = collection.clone()
+        if is_prod:
+            # Drop staging-only collection assets (e.g. dep-public-staging GeoParquet mirrors)
+            for key in [
+                k
+                for k, asset in collection.assets.items()
+                if "dep-public-staging" in (asset.href or "")
+            ]:
+                collection.assets.pop(key)
         collection_url = f"{base_url}/collections/{collection.id}"
         collection.validate()
         collection.set_self_href(collection_url)
