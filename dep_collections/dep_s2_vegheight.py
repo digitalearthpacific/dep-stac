@@ -71,6 +71,6 @@ dep_s2_vegheight.add_link(
 dep_s2_vegheight.add_link(
     model_item_link(
         "dep_s2_vegheight_2025-12-16",
-        "ML Model: DEP Vegetation Height Model (v2)",
+        "ML Model: Geoneon Vegetation Height Model (v2)",
     )
 )

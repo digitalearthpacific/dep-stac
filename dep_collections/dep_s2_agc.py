@@ -81,6 +81,6 @@ dep_s2_agc.add_asset(
 dep_s2_agc.add_link(
     model_item_link(
         "dep_s2_agc_2024-12-31",
-        "ML Model: DEP Aboveground Carbon Height Model (24123113h21)",
+        "ML Model: Geoneon Vegetation Height Model (24123113h21)",
     )
 )
