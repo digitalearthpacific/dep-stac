@@ -1,0 +1,105 @@
+{
+  "type": "Collection",
+  "id": "dep_ml_models",
+  "stac_version": "1.1.0",
+  "description": "Catalog of trained machine learning models used to generate Digital Earth Pacific geospatial products across the Pacific region, including PyTorch deep learning models and scikit-learn random forest models.\n\nLicensing varies by model item: Digital Earth Pacific-trained models (Bathymetry, Seagrass Extent, Fiji MRD Land Cover) are licensed under CC-BY-4.0, whereas Geoneon-provided vegetation height and aboveground carbon models are proprietary under signed Geoneon-SPC licence agreements (derived raster outputs are released under CC-BY-4.0 with attribution to Geoneon).",
+  "links": [
+    {
+      "rel": "root",
+      "href": "https://stac.staging.digitalearthpacific.io/collections/dep_ml_models",
+      "type": "application/json",
+      "title": "Digital Earth Pacific Machine Learning Models"
+    },
+    {
+      "rel": "self",
+      "href": "https://stac.staging.digitalearthpacific.io/collections/dep_ml_models",
+      "type": "application/json"
+    }
+  ],
+  "stac_extensions": [
+    "https://stac-extensions.github.io/mlm/v1.5.1/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/processing/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/version/v1.2.0/schema.json"
+  ],
+  "title": "Digital Earth Pacific Machine Learning Models",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          100,
+          -30,
+          -100,
+          30
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2024-12-31T00:00:00Z",
+          null
+        ]
+      ]
+    }
+  },
+  "license": "various",
+  "keywords": [
+    "machine learning",
+    "models",
+    "Sentinel-2",
+    "Sentinel-1",
+    "Pacific"
+  ],
+  "providers": [
+    {
+      "name": "Digital Earth Pacific",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://digitalearthpacific.org"
+    },
+    {
+      "name": "Geoneon Pty Ltd",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.geoneon.com"
+    }
+  ],
+  "summaries": {
+    "mlm:tasks": {
+      "type": "string",
+      "enum": [
+        "regression",
+        "semantic-segmentation"
+      ]
+    },
+    "mlm:framework": {
+      "type": "string",
+      "enum": [
+        "PyTorch",
+        "scikit-learn"
+      ]
+    },
+    "mlm:accelerator": {
+      "type": "string",
+      "enum": [
+        "cuda",
+        "amd64"
+      ]
+    },
+    "dep:product": {
+      "type": "string",
+      "enum": [
+        "dep_s2_agc",
+        "dep_s2_sdb",
+        "dep_s2_seagrass",
+        "dep_s2_vegheight",
+        "dep_s2s1_mrd"
+      ]
+    }
+  }
+}

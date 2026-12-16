@@ -1,0 +1,299 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/mlm/v1.5.1/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/processing/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/version/v1.2.0/schema.json"
+  ],
+  "id": "dep_s2_sdb_2025-06-13",
+  "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+      [
+        [
+          [
+            100.0,
+            -30.0
+          ],
+          [
+            180.0,
+            -30.0
+          ],
+          [
+            180.0,
+            30.0
+          ],
+          [
+            100.0,
+            30.0
+          ],
+          [
+            100.0,
+            -30.0
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            -180.0,
+            -30.0
+          ],
+          [
+            -100.0,
+            -30.0
+          ],
+          [
+            -100.0,
+            30.0
+          ],
+          [
+            -180.0,
+            30.0
+          ],
+          [
+            -180.0,
+            -30.0
+          ]
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    100.0,
+    -30.0,
+    -100.0,
+    30.0
+  ],
+  "properties": {
+    "title": "DEP Satellite-Derived Bathymetry Random Forest (2025-06-13)",
+    "description": "scikit-learn RandomForestRegressor model (2025_06_13_rf.joblib) used by dep-sdb to estimate optically shallow seabed depth/elevation (down to -30 m) across the Pacific region from cloud-masked Sentinel-2 L2A bands and spectral indices (test split R² = 0.941, MSE = 4.798, MAE = 1.466 m).",
+    "license": "CC-BY-4.0",
+    "keywords": [
+      "bathymetry",
+      "shallow water",
+      "Random Forest",
+      "scikit-learn",
+      "Sentinel-2"
+    ],
+    "providers": [
+      {
+        "name": "Digital Earth Pacific",
+        "roles": [
+          "producer",
+          "processor",
+          "host"
+        ],
+        "url": "https://digitalearthpacific.org"
+      }
+    ],
+    "dep:product": "dep_s2_sdb",
+    "version": "2025-06-13",
+    "deprecated": false,
+    "bands": [
+      {
+        "name": "nir"
+      },
+      {
+        "name": "red"
+      },
+      {
+        "name": "blue"
+      },
+      {
+        "name": "green"
+      },
+      {
+        "name": "swir16"
+      },
+      {
+        "name": "swir22"
+      },
+      {
+        "name": "coastal"
+      },
+      {
+        "name": "ndwi"
+      },
+      {
+        "name": "mndwi"
+      },
+      {
+        "name": "ndti"
+      },
+      {
+        "name": "stumpf"
+      },
+      {
+        "name": "bg"
+      },
+      {
+        "name": "ln_bg"
+      }
+    ],
+    "mlm:name": "DEP Satellite-Derived Bathymetry Random Forest",
+    "mlm:architecture": "RandomForestRegressor",
+    "mlm:tasks": [
+      "regression"
+    ],
+    "mlm:framework": "scikit-learn",
+    "mlm:pretrained": false,
+    "mlm:accelerator": "amd64",
+    "mlm:accelerator_constrained": false,
+    "mlm:accelerator_summary": "CPU inference (scikit-learn RandomForestRegressor)",
+    "mlm:input": [
+      {
+        "name": "Sentinel-2 L2A spectral bands and indices",
+        "bands": [
+          "nir",
+          "red",
+          "blue",
+          "green",
+          "swir16",
+          "swir22",
+          "coastal",
+          "ndwi",
+          "mndwi",
+          "ndti",
+          "stumpf",
+          "bg",
+          "ln_bg"
+        ],
+        "input": {
+          "shape": [
+            -1,
+            13
+          ],
+          "dim_order": [
+            "batch",
+            "bands"
+          ],
+          "data_type": "float32"
+        },
+        "description": "Per-pixel Sentinel-2 L2A reflectance bands (unscaled uint16) and spectral indices derived from 0.0001-scaled reflectance clipped to [0, 1], masked for clouds, land, and deep water."
+      }
+    ],
+    "mlm:output": [
+      {
+        "name": "Seabed elevation",
+        "tasks": [
+          "regression"
+        ],
+        "result": {
+          "shape": [
+            -1
+          ],
+          "dim_order": [
+            "batch"
+          ],
+          "data_type": "float32"
+        },
+        "description": "Predicted shallow-water seabed elevation in metres (trained to -30 m limit), subsequently tide-corrected with FES2022 and aggregated across observations."
+      }
+    ],
+    "processing:software": {
+      "dep-sdb": "0.1.0",
+      "scikit-learn": "1.7.0"
+    },
+    "processing:lineage": "Trained with scikit-learn RandomForestRegressor in dep-sdb on Pacific shallow-water bathymetry training points (depth limit -30 m, land masked, residual outlier filter < 3 m; held-out R2=0.941, MSE=4.798, MAE=1.466 m).",
+    "mlm:framework_version": "1.7.0",
+    "datetime": "2025-06-13T11:36:17Z"
+  },
+  "links": [
+    {
+      "rel": "about",
+      "href": "https://github.com/digitalearthpacific/dep-sdb",
+      "title": "Model inference repository"
+    },
+    {
+      "rel": "related",
+      "href": "https://stac.digitalearthpacific.org/collections/dep_s2_sdb",
+      "type": "application/json",
+      "title": "Output STAC collection (dep_s2_sdb)"
+    },
+    {
+      "rel": "derived_from",
+      "href": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a",
+      "type": "application/json",
+      "title": "Input STAC collection (sentinel-2-l2a)"
+    },
+    {
+      "rel": "collection",
+      "href": "https://stac.digitalearthpacific.org/collections/dep_ml_models",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "https://stac.digitalearthpacific.org/collections/dep_ml_models",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "https://stac.digitalearthpacific.org",
+      "type": "application/json",
+      "title": "Digital Earth Pacific"
+    },
+    {
+      "rel": "self",
+      "href": "https://stac.digitalearthpacific.org/collections/dep_ml_models/items/dep_s2_sdb_2025-06-13",
+      "type": "application/json"
+    }
+  ],
+  "assets": {
+    "model": {
+      "href": "https://dep-public-data.s3.us-west-2.amazonaws.com/dep_s2_sdb/models/2025_06_13_rf.zip",
+      "type": "application/zip",
+      "title": "Model archive (models/2025_06_13_rf.joblib and metrics summary)",
+      "mlm:artifact_type": "joblib.dump",
+      "file:size": 664423178,
+      "file:checksum": "1220a367b602aec70378748ccb2675c1628720ea8c16355fa338d262abb46c9f3cb6",
+      "bands": [
+        {
+          "name": "nir"
+        },
+        {
+          "name": "red"
+        },
+        {
+          "name": "blue"
+        },
+        {
+          "name": "green"
+        },
+        {
+          "name": "swir16"
+        },
+        {
+          "name": "swir22"
+        },
+        {
+          "name": "coastal"
+        },
+        {
+          "name": "ndwi"
+        },
+        {
+          "name": "mndwi"
+        },
+        {
+          "name": "ndti"
+        },
+        {
+          "name": "stumpf"
+        },
+        {
+          "name": "bg"
+        },
+        {
+          "name": "ln_bg"
+        }
+      ],
+      "roles": [
+        "mlm:model"
+      ]
+    }
+  },
+  "collection": "dep_ml_models"
+}
