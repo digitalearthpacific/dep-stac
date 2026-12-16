@@ -11,6 +11,7 @@ from dep_collections.dep_ls_geomad import dep_ls_geomad
 from dep_collections.dep_ls_wofl import dep_ls_wofl
 from dep_collections.dep_ls_wofs_summary_alltime import dep_ls_wofs_summary_alltime
 from dep_collections.dep_ls_wofs_summary_annual import dep_ls_wofs_summary_annual
+from dep_collections.dep_ml_models import dep_ml_models
 from dep_collections.dep_s1_geomad import dep_s1_geomad
 from dep_collections.dep_s2_agc import dep_s2_agc
 from dep_collections.dep_s2_ammi import dep_s2_ammi
@@ -46,6 +47,7 @@ PRODUCTION_COLLECTIONS = (
     dep_s2s1_mrd,
     dep_s2ls_intertidal,
     dep_ls_coastlines,
+    dep_ml_models,
 )
 
 STAGING_COLLECTIONS = (
@@ -67,6 +69,7 @@ STAGING_COLLECTIONS = (
     dep_s2ls_intertidal,
     dep_s2_ocm,
     dep_ls_coastlines,
+    dep_ml_models,
 )
 
 

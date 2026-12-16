@@ -1,0 +1,477 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/mlm/v1.5.1/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/processing/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/version/v1.2.0/schema.json"
+  ],
+  "id": "dep_s2s1_mrd_2026-11-11",
+  "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+      [
+        [
+          [
+            176.52,
+            -21.74
+          ],
+          [
+            180.0,
+            -21.74
+          ],
+          [
+            180.0,
+            -11.78
+          ],
+          [
+            176.52,
+            -11.78
+          ],
+          [
+            176.52,
+            -21.74
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            -180.0,
+            -21.74
+          ],
+          [
+            -177.45,
+            -21.74
+          ],
+          [
+            -177.45,
+            -11.78
+          ],
+          [
+            -180.0,
+            -11.78
+          ],
+          [
+            -180.0,
+            -21.74
+          ]
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    176.52,
+    -21.74,
+    -177.45,
+    -11.78
+  ],
+  "properties": {
+    "title": "DEP Fiji Mineral Resource Detection Land Cover Random Forest (0.0.2)",
+    "description": "scikit-learn RandomForestClassifier model (0-0-2/model.joblib) used by dep-ml-products to classify annual 10 m land cover across Fiji into 8 classes (including quarries) from Sentinel-2 GeoMAD, Sentinel-1 GeoMAD, spectral indices, and Copernicus DEM GLO-30 terrain features (OOB score = 0.764).",
+    "license": "CC-BY-4.0",
+    "keywords": [
+      "land cover",
+      "mineral resources",
+      "Fiji",
+      "Random Forest",
+      "scikit-learn",
+      "Sentinel-2",
+      "Sentinel-1"
+    ],
+    "providers": [
+      {
+        "name": "Digital Earth Pacific",
+        "roles": [
+          "producer",
+          "processor",
+          "host"
+        ],
+        "url": "https://digitalearthpacific.org"
+      }
+    ],
+    "dep:product": "dep_s2s1_mrd",
+    "version": "0.0.2",
+    "deprecated": false,
+    "bands": [
+      {
+        "name": "blue"
+      },
+      {
+        "name": "green"
+      },
+      {
+        "name": "red"
+      },
+      {
+        "name": "rededge1"
+      },
+      {
+        "name": "rededge2"
+      },
+      {
+        "name": "rededge3"
+      },
+      {
+        "name": "nir"
+      },
+      {
+        "name": "swir16"
+      },
+      {
+        "name": "swir22"
+      },
+      {
+        "name": "emad"
+      },
+      {
+        "name": "bcmad"
+      },
+      {
+        "name": "smad"
+      },
+      {
+        "name": "ndvi"
+      },
+      {
+        "name": "ndwi"
+      },
+      {
+        "name": "mndwi"
+      },
+      {
+        "name": "bsi"
+      },
+      {
+        "name": "evi"
+      },
+      {
+        "name": "savi"
+      },
+      {
+        "name": "ndmi"
+      },
+      {
+        "name": "ndre"
+      },
+      {
+        "name": "ndre21"
+      },
+      {
+        "name": "mean_vv"
+      },
+      {
+        "name": "mean_vh"
+      },
+      {
+        "name": "mean_vv_vh"
+      },
+      {
+        "name": "elevation"
+      },
+      {
+        "name": "slope"
+      },
+      {
+        "name": "northness"
+      },
+      {
+        "name": "eastness"
+      }
+    ],
+    "mlm:name": "DEP Fiji Mineral Resource Detection Land Cover Random Forest",
+    "mlm:architecture": "RandomForestClassifier",
+    "mlm:tasks": [
+      "semantic-segmentation"
+    ],
+    "mlm:framework": "scikit-learn",
+    "mlm:pretrained": false,
+    "mlm:accelerator": "amd64",
+    "mlm:accelerator_constrained": false,
+    "mlm:accelerator_summary": "CPU inference (scikit-learn RandomForestClassifier, pinned to scikit-learn 1.9.1)",
+    "mlm:input": [
+      {
+        "name": "S2/S1 GeoMAD bands, spectral indices, and Copernicus DEM terrain",
+        "bands": [
+          "blue",
+          "green",
+          "red",
+          "rededge1",
+          "rededge2",
+          "rededge3",
+          "nir",
+          "swir16",
+          "swir22",
+          "emad",
+          "bcmad",
+          "smad",
+          "ndvi",
+          "ndwi",
+          "mndwi",
+          "bsi",
+          "evi",
+          "savi",
+          "ndmi",
+          "ndre",
+          "ndre21",
+          "mean_vv",
+          "mean_vh",
+          "mean_vv_vh",
+          "elevation",
+          "slope",
+          "northness",
+          "eastness"
+        ],
+        "input": {
+          "shape": [
+            -1,
+            28
+          ],
+          "dim_order": [
+            "batch",
+            "bands"
+          ],
+          "data_type": "float32"
+        },
+        "description": "Per-pixel features from dep_s2_geomad (9 reflectance bands scaled by 0.0001 and clipped to [0, 1], plus unscaled emad/bcmad/smad and 9 spectral indices), dep_s1_geomad (mean_vv, mean_vh, mean_vv_vh), and Copernicus DEM GLO-30 terrain (elevation, slope, northness, eastness)."
+      }
+    ],
+    "mlm:output": [
+      {
+        "name": "Fiji land cover classification",
+        "tasks": [
+          "semantic-segmentation"
+        ],
+        "result": {
+          "shape": [
+            -1
+          ],
+          "dim_order": [
+            "batch"
+          ],
+          "data_type": "uint8"
+        },
+        "classification:classes": [
+          {
+            "value": 1,
+            "name": "bare_land",
+            "description": "Bare land",
+            "color_hint": "968640"
+          },
+          {
+            "value": 2,
+            "name": "forest",
+            "description": "Forest",
+            "color_hint": "064a00"
+          },
+          {
+            "value": 3,
+            "name": "crops",
+            "description": "Crops",
+            "color_hint": "ffce33"
+          },
+          {
+            "value": 4,
+            "name": "grassland",
+            "description": "Grassland",
+            "color_hint": "d7ffa0"
+          },
+          {
+            "value": 5,
+            "name": "settlements",
+            "description": "Settlements",
+            "color_hint": "b3b2ae"
+          },
+          {
+            "value": 6,
+            "name": "mangroves",
+            "description": "Mangroves",
+            "color_hint": "07b28d"
+          },
+          {
+            "value": 7,
+            "name": "water",
+            "description": "Water",
+            "color_hint": "71a8ff"
+          },
+          {
+            "value": 8,
+            "name": "quarry",
+            "description": "Quarry",
+            "color_hint": "b03a2e"
+          }
+        ]
+      }
+    ],
+    "processing:software": {
+      "dep-ml-products": "0.0.2",
+      "scikit-learn": "1.9.1"
+    },
+    "processing:lineage": "Trained with scikit-learn RandomForestClassifier (500 trees, balanced class weights, OOB score 0.764) in dep-ml-products v0.0.2 on Fiji labelled land-cover points sampled from annual Sentinel-2/Sentinel-1 GeoMADs and Copernicus DEM GLO-30.",
+    "mlm:framework_version": "1.9.1",
+    "datetime": "2026-11-11T05:06:47Z"
+  },
+  "links": [
+    {
+      "rel": "about",
+      "href": "https://github.com/digitalearthpacific/dep-ml-products",
+      "title": "Model inference repository"
+    },
+    {
+      "rel": "related",
+      "href": "https://stac.staging.digitalearthpacific.io/collections/dep_s2s1_mrd",
+      "type": "application/json",
+      "title": "Output STAC collection (dep_s2s1_mrd)"
+    },
+    {
+      "rel": "derived_from",
+      "href": "https://stac.staging.digitalearthpacific.io/collections/dep_s2_geomad",
+      "type": "application/json",
+      "title": "Input STAC collection (dep_s2_geomad)"
+    },
+    {
+      "rel": "derived_from",
+      "href": "https://stac.staging.digitalearthpacific.io/collections/dep_s1_geomad",
+      "type": "application/json",
+      "title": "Input STAC collection (dep_s1_geomad)"
+    },
+    {
+      "rel": "derived_from",
+      "href": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/cop-dem-glo-30",
+      "type": "application/json",
+      "title": "Input STAC collection (cop-dem-glo-30)"
+    },
+    {
+      "rel": "collection",
+      "href": "https://stac.staging.digitalearthpacific.io/collections/dep_ml_models",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "https://stac.staging.digitalearthpacific.io/collections/dep_ml_models",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "https://stac.staging.digitalearthpacific.io",
+      "type": "application/json",
+      "title": "Digital Earth Pacific STAGING"
+    },
+    {
+      "rel": "self",
+      "href": "https://stac.staging.digitalearthpacific.io/collections/dep_ml_models/items/dep_s2s1_mrd_2026-11-11",
+      "type": "application/json"
+    }
+  ],
+  "assets": {
+    "model": {
+      "href": "https://dep-public-data.s3.us-west-2.amazonaws.com/dep_s2s1_mrd/models/0-0-2/model.joblib",
+      "type": "application/octet-stream",
+      "title": "Trained scikit-learn RandomForestClassifier (joblib)",
+      "mlm:artifact_type": "joblib.dump",
+      "file:size": 5114961,
+      "file:checksum": "12200e36e79e6b27826d89b4607ec93d6ca443e70f70e8714c5353445b38c0987493",
+      "bands": [
+        {
+          "name": "blue"
+        },
+        {
+          "name": "green"
+        },
+        {
+          "name": "red"
+        },
+        {
+          "name": "rededge1"
+        },
+        {
+          "name": "rededge2"
+        },
+        {
+          "name": "rededge3"
+        },
+        {
+          "name": "nir"
+        },
+        {
+          "name": "swir16"
+        },
+        {
+          "name": "swir22"
+        },
+        {
+          "name": "emad"
+        },
+        {
+          "name": "bcmad"
+        },
+        {
+          "name": "smad"
+        },
+        {
+          "name": "ndvi"
+        },
+        {
+          "name": "ndwi"
+        },
+        {
+          "name": "mndwi"
+        },
+        {
+          "name": "bsi"
+        },
+        {
+          "name": "evi"
+        },
+        {
+          "name": "savi"
+        },
+        {
+          "name": "ndmi"
+        },
+        {
+          "name": "ndre"
+        },
+        {
+          "name": "ndre21"
+        },
+        {
+          "name": "mean_vv"
+        },
+        {
+          "name": "mean_vh"
+        },
+        {
+          "name": "mean_vv_vh"
+        },
+        {
+          "name": "elevation"
+        },
+        {
+          "name": "slope"
+        },
+        {
+          "name": "northness"
+        },
+        {
+          "name": "eastness"
+        }
+      ],
+      "roles": [
+        "mlm:model"
+      ]
+    },
+    "metrics": {
+      "href": "https://dep-public-data.s3.us-west-2.amazonaws.com/dep_s2s1_mrd/models/0-0-2/metrics.json",
+      "type": "application/json",
+      "title": "Training evaluation metrics",
+      "file:size": 37,
+      "file:checksum": "1220cd160f16965cc519ec8da6d4da15b182322caddc3a6bf82f94f61d3195989599",
+      "roles": [
+        "metadata"
+      ]
+    }
+  },
+  "collection": "dep_ml_models"
+}

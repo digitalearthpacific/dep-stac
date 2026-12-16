@@ -1,0 +1,497 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/mlm/v1.5.1/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/processing/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/version/v1.2.0/schema.json"
+  ],
+  "id": "dep_s2_seagrass_2025-09-11",
+  "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+      [
+        [
+          [
+            100.0,
+            -30.0
+          ],
+          [
+            180.0,
+            -30.0
+          ],
+          [
+            180.0,
+            30.0
+          ],
+          [
+            100.0,
+            30.0
+          ],
+          [
+            100.0,
+            -30.0
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            -180.0,
+            -30.0
+          ],
+          [
+            -100.0,
+            -30.0
+          ],
+          [
+            -100.0,
+            30.0
+          ],
+          [
+            -180.0,
+            30.0
+          ],
+          [
+            -180.0,
+            -30.0
+          ]
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    100.0,
+    -30.0,
+    -100.0,
+    30.0
+  ],
+  "properties": {
+    "title": "DEP Seagrass Extent Random Forest (2025-09-11)",
+    "description": "scikit-learn RandomForestClassifier model (20250911-nickalex.model) used by dep-seagrass to classify 10 coastal benthic and land-cover classes (with class 4 representing seagrass) at 10 m resolution across the Pacific from annual Sentinel-2 GeoMAD bands, MAD bands, spectral indices, and 7x7 GLCM blue-band texture features.",
+    "license": "CC-BY-4.0",
+    "keywords": [
+      "seagrass",
+      "marine habitat",
+      "Random Forest",
+      "scikit-learn",
+      "Sentinel-2"
+    ],
+    "providers": [
+      {
+        "name": "Digital Earth Pacific",
+        "roles": [
+          "producer",
+          "processor",
+          "host"
+        ],
+        "url": "https://digitalearthpacific.org"
+      }
+    ],
+    "dep:product": "dep_s2_seagrass",
+    "version": "2025-09-11",
+    "deprecated": false,
+    "bands": [
+      {
+        "name": "ASM"
+      },
+      {
+        "name": "b_g"
+      },
+      {
+        "name": "b_r"
+      },
+      {
+        "name": "bcmad"
+      },
+      {
+        "name": "blue"
+      },
+      {
+        "name": "cai"
+      },
+      {
+        "name": "coastal"
+      },
+      {
+        "name": "contrast"
+      },
+      {
+        "name": "correlation"
+      },
+      {
+        "name": "emad"
+      },
+      {
+        "name": "energy"
+      },
+      {
+        "name": "entropy"
+      },
+      {
+        "name": "evi"
+      },
+      {
+        "name": "green"
+      },
+      {
+        "name": "homogeneity"
+      },
+      {
+        "name": "ln_bg"
+      },
+      {
+        "name": "mci"
+      },
+      {
+        "name": "mean"
+      },
+      {
+        "name": "mndwi"
+      },
+      {
+        "name": "ndci"
+      },
+      {
+        "name": "ndti"
+      },
+      {
+        "name": "ndvi"
+      },
+      {
+        "name": "ndwi"
+      },
+      {
+        "name": "nir"
+      },
+      {
+        "name": "nir08"
+      },
+      {
+        "name": "nir09"
+      },
+      {
+        "name": "red"
+      },
+      {
+        "name": "rededge1"
+      },
+      {
+        "name": "rededge2"
+      },
+      {
+        "name": "rededge3"
+      },
+      {
+        "name": "savi"
+      },
+      {
+        "name": "smad"
+      },
+      {
+        "name": "swir16"
+      },
+      {
+        "name": "swir22"
+      }
+    ],
+    "mlm:name": "DEP Seagrass Extent Random Forest",
+    "mlm:architecture": "RandomForestClassifier",
+    "mlm:tasks": [
+      "semantic-segmentation"
+    ],
+    "mlm:framework": "scikit-learn",
+    "mlm:pretrained": false,
+    "mlm:accelerator": "amd64",
+    "mlm:accelerator_constrained": false,
+    "mlm:accelerator_summary": "CPU inference (scikit-learn RandomForestClassifier)",
+    "mlm:input": [
+      {
+        "name": "Sentinel-2 GeoMAD bands, indices, and GLCM texture",
+        "bands": [
+          "ASM",
+          "b_g",
+          "b_r",
+          "bcmad",
+          "blue",
+          "cai",
+          "coastal",
+          "contrast",
+          "correlation",
+          "emad",
+          "energy",
+          "entropy",
+          "evi",
+          "green",
+          "homogeneity",
+          "ln_bg",
+          "mci",
+          "mean",
+          "mndwi",
+          "ndci",
+          "ndti",
+          "ndvi",
+          "ndwi",
+          "nir",
+          "nir08",
+          "nir09",
+          "red",
+          "rededge1",
+          "rededge2",
+          "rededge3",
+          "savi",
+          "smad",
+          "swir16",
+          "swir22"
+        ],
+        "input": {
+          "shape": [
+            -1,
+            34
+          ],
+          "dim_order": [
+            "batch",
+            "bands"
+          ],
+          "data_type": "float32"
+        },
+        "description": "Per-pixel annual dep_s2_geomad bands (scaled by 0.0001 and clipped to [0, 1], except unscaled smad/emad/bcmad), 12 spectral indices, and 7 GLCM texture features on the blue band, sorted alphabetically."
+      }
+    ],
+    "mlm:output": [
+      {
+        "name": "Coastal habitat classification",
+        "tasks": [
+          "semantic-segmentation"
+        ],
+        "result": {
+          "shape": [
+            -1
+          ],
+          "dim_order": [
+            "batch"
+          ],
+          "data_type": "uint8"
+        },
+        "classification:classes": [
+          {
+            "value": 1,
+            "name": "sediment",
+            "description": "Sediment"
+          },
+          {
+            "value": 2,
+            "name": "sand",
+            "description": "Sand"
+          },
+          {
+            "value": 3,
+            "name": "rubble",
+            "description": "Coral rubble"
+          },
+          {
+            "value": 4,
+            "name": "seagrass",
+            "description": "Seagrass"
+          },
+          {
+            "value": 5,
+            "name": "algae",
+            "description": "Algae / macroalgae"
+          },
+          {
+            "value": 6,
+            "name": "coral",
+            "description": "Coral"
+          },
+          {
+            "value": 7,
+            "name": "rock",
+            "description": "Rock / hard substrate"
+          },
+          {
+            "value": 8,
+            "name": "deeps",
+            "description": "Deep water"
+          },
+          {
+            "value": 9,
+            "name": "mangrove",
+            "description": "Mangrove"
+          },
+          {
+            "value": 10,
+            "name": "land",
+            "description": "Land"
+          }
+        ]
+      }
+    ],
+    "processing:software": {
+      "dep-seagrass": "0.2.0",
+      "scikit-learn": "1.7.0"
+    },
+    "processing:lineage": "Trained with scikit-learn RandomForestClassifier (500 trees, seagrass class weight 3x) in dep-seagrass on Pacific coastal habitat field points sampled from annual dep_s2_geomad imagery.",
+    "mlm:framework_version": "1.7.0",
+    "datetime": "2025-09-11T11:49:52Z"
+  },
+  "links": [
+    {
+      "rel": "about",
+      "href": "https://github.com/digitalearthpacific/dep-seagrass",
+      "title": "Model inference repository"
+    },
+    {
+      "rel": "related",
+      "href": "https://stac.digitalearthpacific.org/collections/dep_s2_seagrass",
+      "type": "application/json",
+      "title": "Output STAC collection (dep_s2_seagrass)"
+    },
+    {
+      "rel": "derived_from",
+      "href": "https://stac.digitalearthpacific.org/collections/dep_s2_geomad",
+      "type": "application/json",
+      "title": "Input STAC collection (dep_s2_geomad)"
+    },
+    {
+      "rel": "collection",
+      "href": "https://stac.digitalearthpacific.org/collections/dep_ml_models",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "https://stac.digitalearthpacific.org/collections/dep_ml_models",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "https://stac.digitalearthpacific.org",
+      "type": "application/json",
+      "title": "Digital Earth Pacific"
+    },
+    {
+      "rel": "self",
+      "href": "https://stac.digitalearthpacific.org/collections/dep_ml_models/items/dep_s2_seagrass_2025-09-11",
+      "type": "application/json"
+    }
+  ],
+  "assets": {
+    "model": {
+      "href": "https://dep-public-data.s3.us-west-2.amazonaws.com/dep_s2_seagrass/models/20250911-nickalex.model.zip",
+      "type": "application/zip",
+      "title": "Model archive (20250911-nickalex.model)",
+      "mlm:artifact_type": "joblib.dump",
+      "file:size": 34136330,
+      "file:checksum": "1220307bc3ba617e1b6ccf82b11bda9d319a067c94ab62121bb14e0087943799be78",
+      "bands": [
+        {
+          "name": "ASM"
+        },
+        {
+          "name": "b_g"
+        },
+        {
+          "name": "b_r"
+        },
+        {
+          "name": "bcmad"
+        },
+        {
+          "name": "blue"
+        },
+        {
+          "name": "cai"
+        },
+        {
+          "name": "coastal"
+        },
+        {
+          "name": "contrast"
+        },
+        {
+          "name": "correlation"
+        },
+        {
+          "name": "emad"
+        },
+        {
+          "name": "energy"
+        },
+        {
+          "name": "entropy"
+        },
+        {
+          "name": "evi"
+        },
+        {
+          "name": "green"
+        },
+        {
+          "name": "homogeneity"
+        },
+        {
+          "name": "ln_bg"
+        },
+        {
+          "name": "mci"
+        },
+        {
+          "name": "mean"
+        },
+        {
+          "name": "mndwi"
+        },
+        {
+          "name": "ndci"
+        },
+        {
+          "name": "ndti"
+        },
+        {
+          "name": "ndvi"
+        },
+        {
+          "name": "ndwi"
+        },
+        {
+          "name": "nir"
+        },
+        {
+          "name": "nir08"
+        },
+        {
+          "name": "nir09"
+        },
+        {
+          "name": "red"
+        },
+        {
+          "name": "rededge1"
+        },
+        {
+          "name": "rededge2"
+        },
+        {
+          "name": "rededge3"
+        },
+        {
+          "name": "savi"
+        },
+        {
+          "name": "smad"
+        },
+        {
+          "name": "swir16"
+        },
+        {
+          "name": "swir22"
+        }
+      ],
+      "roles": [
+        "mlm:model"
+      ]
+    }
+  },
+  "collection": "dep_ml_models"
+}

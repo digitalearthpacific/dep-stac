@@ -19,6 +19,10 @@ create_collections:
 	python3 create_collections.py --env staging
 	python3 create_collections.py --env production
 
+create_models:
+	python3 create_models.py --env staging
+	python3 create_models.py --env production
+
 migrate:
 	pypgstac migrate
 
