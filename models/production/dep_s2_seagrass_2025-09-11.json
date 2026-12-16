@@ -2,6 +2,7 @@
   "type": "Feature",
   "stac_version": "1.1.0",
   "stac_extensions": [
+    "https://stac-extensions.github.io/eo/v1.1.0/schema.json",
     "https://stac-extensions.github.io/mlm/v1.5.1/schema.json",
     "https://stac-extensions.github.io/file/v2.1.0/schema.json",
     "https://stac-extensions.github.io/processing/v1.3.0/schema.json",
@@ -92,116 +93,13 @@
     "dep:product": "dep_s2_seagrass",
     "version": "2025-09-11",
     "deprecated": false,
-    "bands": [
-      {
-        "name": "ASM"
-      },
-      {
-        "name": "b_g"
-      },
-      {
-        "name": "b_r"
-      },
-      {
-        "name": "bcmad"
-      },
-      {
-        "name": "blue"
-      },
-      {
-        "name": "cai"
-      },
-      {
-        "name": "coastal"
-      },
-      {
-        "name": "contrast"
-      },
-      {
-        "name": "correlation"
-      },
-      {
-        "name": "emad"
-      },
-      {
-        "name": "energy"
-      },
-      {
-        "name": "entropy"
-      },
-      {
-        "name": "evi"
-      },
-      {
-        "name": "green"
-      },
-      {
-        "name": "homogeneity"
-      },
-      {
-        "name": "ln_bg"
-      },
-      {
-        "name": "mci"
-      },
-      {
-        "name": "mean"
-      },
-      {
-        "name": "mndwi"
-      },
-      {
-        "name": "ndci"
-      },
-      {
-        "name": "ndti"
-      },
-      {
-        "name": "ndvi"
-      },
-      {
-        "name": "ndwi"
-      },
-      {
-        "name": "nir"
-      },
-      {
-        "name": "nir08"
-      },
-      {
-        "name": "nir09"
-      },
-      {
-        "name": "red"
-      },
-      {
-        "name": "rededge1"
-      },
-      {
-        "name": "rededge2"
-      },
-      {
-        "name": "rededge3"
-      },
-      {
-        "name": "savi"
-      },
-      {
-        "name": "smad"
-      },
-      {
-        "name": "swir16"
-      },
-      {
-        "name": "swir22"
-      }
-    ],
     "mlm:name": "DEP Seagrass Extent Random Forest",
     "mlm:architecture": "RandomForestClassifier",
     "mlm:tasks": [
       "semantic-segmentation"
     ],
     "mlm:framework": "scikit-learn",
+    "mlm:framework_version": "1.7.0",
     "mlm:pretrained": false,
     "mlm:accelerator": "amd64",
     "mlm:accelerator_constrained": false,
@@ -333,10 +231,15 @@
       "scikit-learn": "1.7.0"
     },
     "processing:lineage": "Trained with scikit-learn RandomForestClassifier (500 trees, seagrass class weight 3x) in dep-seagrass on Pacific coastal habitat field points sampled from annual dep_s2_geomad imagery.",
-    "mlm:framework_version": "1.7.0",
     "datetime": "2025-09-11T11:49:52Z"
   },
   "links": [
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International"
+    },
     {
       "rel": "about",
       "href": "https://github.com/digitalearthpacific/dep-seagrass",
@@ -384,7 +287,7 @@
       "mlm:artifact_type": "joblib.dump",
       "file:size": 34136330,
       "file:checksum": "1220307bc3ba617e1b6ccf82b11bda9d319a067c94ab62121bb14e0087943799be78",
-      "bands": [
+      "eo:bands": [
         {
           "name": "ASM"
         },

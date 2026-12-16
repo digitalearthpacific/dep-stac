@@ -3,6 +3,7 @@ from datetime import datetime, timezone
 from pystac import (
     Collection,
     Extent,
+    Link,
     Provider,
     SpatialExtent,
     Summaries,
@@ -30,12 +31,12 @@ dep_ml_models = Collection(
         "and scikit-learn random forest models.\n\n"
         "Licensing varies by model item: Digital Earth Pacific-trained models (Bathymetry, "
         "Seagrass Extent, Fiji MRD Land Cover) are licensed under CC-BY-4.0, whereas "
-        "Geoneon-provided vegetation height and aboveground carbon models are proprietary under "
-        "signed Geoneon-SPC licence agreements (derived raster outputs are released under "
-        "CC-BY-4.0 with attribution to Geoneon)."
+        "Geoneon-provided vegetation height and aboveground carbon models are licensed under "
+        "custom Geoneon-SPC agreements (see each Item's description and license link; derived "
+        "raster outputs are released under CC-BY-4.0 with attribution to Geoneon)."
     ),
     extent=extent,
-    license="various",
+    license="other",
     keywords=["machine learning", "models", "Sentinel-2", "Sentinel-1", "Pacific"],
     providers=[
         Provider(
@@ -81,4 +82,13 @@ dep_ml_models = Collection(
             },
         }
     ),
+)
+
+dep_ml_models.add_link(
+    Link(
+        rel="license",
+        target="https://creativecommons.org/licenses/by/4.0/",
+        media_type="text/html",
+        title="CC-BY-4.0 (Digital Earth Pacific-trained models)",
+    )
 )
