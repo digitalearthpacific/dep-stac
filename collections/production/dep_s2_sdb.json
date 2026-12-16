@@ -24,6 +24,12 @@
       "wms:dimensions": {}
     },
     {
+      "rel": "derived_from",
+      "href": "https://stac.digitalearthpacific.org/collections/dep_ml_models/items/dep_s2_sdb_2025-06-13",
+      "type": "application/geo+json",
+      "title": "ML Model: DEP Satellite-Derived Bathymetry Random Forest (2025-06-13)"
+    },
+    {
       "rel": "self",
       "href": "https://stac.digitalearthpacific.org/collections/dep_s2_sdb",
       "type": "application/json"

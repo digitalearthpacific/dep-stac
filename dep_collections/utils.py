@@ -1,3 +1,6 @@
+from pystac import Link
+
+PRODUCTION_STAC_URL = "https://stac.digitalearthpacific.org"
 WMS_URL = "https://ows.prod.digitalearthpacific.io/wms"
 
 # Shared STAC extension schema URLs
@@ -11,3 +14,13 @@ PROJECTION_EXTENSION = "https://stac-extensions.github.io/projection/v1.1.0/sche
 RASTER_EXTENSION = "https://stac-extensions.github.io/raster/v1.1.0/schema.json"
 RENDER_EXTENSION = "https://stac-extensions.github.io/render/v2.0.0/schema.json"
 VERSION_EXTENSION = "https://stac-extensions.github.io/version/v1.2.0/schema.json"
+
+
+def model_item_link(model_id: str, title: str) -> Link:
+    """Create a STAC MLM ``derived_from`` link to an item in ``dep_ml_models``."""
+    return Link(
+        rel="derived_from",
+        target=f"{PRODUCTION_STAC_URL}/collections/dep_ml_models/items/{model_id}",
+        media_type="application/geo+json",
+        title=title,
+    )

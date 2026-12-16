@@ -8,7 +8,7 @@ from pystac import (
     Summaries,
 )
 from datetime import datetime, timezone
-from dep_collections.utils import WMS_URL
+from dep_collections.utils import WMS_URL, model_item_link
 
 extent = Extent(
     SpatialExtent([[100, -30, 260, 30]]),
@@ -89,5 +89,12 @@ dep_s2_seagrass.add_link(
             "wms:styles": ["seagrass", "probability", "classification", "seagrass_60"],
             "wms:dimensions": {},
         },
+    )
+)
+
+dep_s2_seagrass.add_link(
+    model_item_link(
+        "dep_s2_seagrass_2025-09-11",
+        "ML Model: DEP Seagrass Extent Random Forest (2025-09-11)",
     )
 )

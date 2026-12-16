@@ -9,6 +9,8 @@ from pystac import (
 )
 from datetime import datetime, timezone
 
+from dep_collections.utils import model_item_link
+
 extent = Extent(
     # The Fiji tiles produced, crossing the antimeridian (west > east, as STAC supports).
     SpatialExtent([[176.52, -21.74, -177.45, -11.78]]),
@@ -71,4 +73,11 @@ dep_s2s1_mrd.add_asset(
         media_type="application/vnd.apache.parquet",
         roles=["collection-mirror"],
     ),
+)
+
+dep_s2s1_mrd.add_link(
+    model_item_link(
+        "dep_s2s1_mrd_2026-11-11",
+        "ML Model: DEP Fiji Mineral Resource Detection Land Cover Random Forest (0.0.2)",
+    )
 )

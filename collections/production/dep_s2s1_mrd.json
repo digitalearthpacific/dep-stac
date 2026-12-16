@@ -11,6 +11,12 @@
       "title": "Mineral Resource Detection Land Cover (Sentinel-1/Sentinel-2, 10 m)"
     },
     {
+      "rel": "derived_from",
+      "href": "https://stac.digitalearthpacific.org/collections/dep_ml_models/items/dep_s2s1_mrd_2026-11-11",
+      "type": "application/geo+json",
+      "title": "ML Model: DEP Fiji Mineral Resource Detection Land Cover Random Forest (0.0.2)"
+    },
+    {
       "rel": "self",
       "href": "https://stac.digitalearthpacific.org/collections/dep_s2s1_mrd",
       "type": "application/json"

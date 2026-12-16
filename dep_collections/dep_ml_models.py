@@ -87,7 +87,7 @@ dep_ml_models = Collection(
 dep_ml_models.add_link(
     Link(
         rel="license",
-        target="https://creativecommons.org/licenses/by/4.0/",
+        target="https://spdx.org/licenses/CC-BY-4.0.html",
         media_type="text/html",
         title="CC-BY-4.0 (Digital Earth Pacific-trained models)",
     )

@@ -1,11 +1,17 @@
 """Validate all STAC ML Model items defined in dep_models."""
 
+import importlib
 import re
 
 import pystac
 import pytest
 
-from dep_models.utils import MODEL_COLLECTION_ID, ODP_BUCKET_URL, discover_models
+from dep_models.utils import (
+    CC_BY_4_0_URL,
+    MODEL_COLLECTION_ID,
+    ODP_BUCKET_URL,
+    discover_models,
+)
 
 MODEL_ID_PATTERN = re.compile(r"^dep_[a-z0-9]+_[a-z0-9]+_\d{4}-\d{2}-\d{2}$")
 MULTIHASH_SHA256_PATTERN = re.compile(r"^1220[0-9a-f]{64}$")
@@ -53,7 +59,9 @@ def test_model_conventions(item: pystac.Item):
 
     license_links = item.get_links("license")
     assert len(license_links) == 1
-    if item.properties.get("license") == "other":
+    if item.properties.get("license") == "CC-BY-4.0":
+        assert license_links[0].target == CC_BY_4_0_URL
+    elif item.properties.get("license") == "other":
         assert "License:" in item.properties.get("description", "")
 
     assert item.geometry is not None
@@ -70,3 +78,22 @@ def test_model_conventions(item: pystac.Item):
     assert asset.extra_fields.get("mlm:artifact_type")
     assert asset.extra_fields.get("file:size", 0) > 0
     assert MULTIHASH_SHA256_PATTERN.match(asset.extra_fields.get("file:checksum", ""))
+
+
+@pytest.mark.parametrize(
+    "item",
+    [m for _, m in MODELS],
+    ids=[name for name, _ in MODELS],
+)
+def test_product_collections_link_to_models(item: pystac.Item):
+    """Each model's product collection should link back to the model item via derived_from."""
+    product_id = item.properties["dep:product"]
+    mod = importlib.import_module(f"dep_collections.{product_id}")
+    collection: pystac.Collection = getattr(mod, product_id)
+    expected_suffix = f"/collections/{MODEL_COLLECTION_ID}/items/{item.id}"
+    derived_targets = [
+        link.target
+        for link in collection.get_links("derived_from")
+        if isinstance(link.target, str)
+    ]
+    assert any(target.endswith(expected_suffix) for target in derived_targets)

@@ -19,7 +19,7 @@ from dep_collections.utils import (
 ODP_BUCKET_URL = "https://dep-public-data.s3.us-west-2.amazonaws.com"
 MODEL_COLLECTION_ID = "dep_ml_models"
 PRODUCTION_COLLECTIONS_URL = "https://stac.digitalearthpacific.org/collections"
-CC_BY_4_0_URL = "https://creativecommons.org/licenses/by/4.0/"
+CC_BY_4_0_URL = "https://spdx.org/licenses/CC-BY-4.0.html"
 
 BASE_MODEL_EXTENSIONS = [
     EO_EXTENSION,
