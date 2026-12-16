@@ -126,5 +126,15 @@
     "constellation": [
       "sentinel-2"
     ]
+  },
+  "assets": {
+    "geoparquet-items": {
+      "href": "https://dep-public-data.s3.us-west-2.amazonaws.com/dep_s2_agc/0-1-5/dep_s2_agc_0-1-5_items.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "STAC items (0-1-5) as GeoParquet",
+      "roles": [
+        "collection-mirror"
+      ]
+    }
   }
 }
