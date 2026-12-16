@@ -1,6 +1,6 @@
 from datetime import datetime, timezone
 
-from pystac import Collection, Extent, MediaType, Provider, SpatialExtent, Summaries, TemporalExtent
+from pystac import Asset, Collection, Extent, MediaType, Provider, SpatialExtent, Summaries, TemporalExtent
 
 from dep_collections.utils import ITEM_ASSETS_EXTENSION, RASTER_EXTENSION
 
@@ -66,4 +66,14 @@ dep_s2_agc = Collection(
             },
         },
     },
+)
+
+dep_s2_agc.add_asset(
+    "geoparquet-items",
+    Asset(
+        href="https://dep-public-data.s3.us-west-2.amazonaws.com/dep_s2_agc/0-1-5/dep_s2_agc_0-1-5_items.parquet",
+        title="STAC items (0-1-5) as GeoParquet",
+        media_type="application/vnd.apache.parquet",
+        roles=["collection-mirror"],
+    ),
 )
