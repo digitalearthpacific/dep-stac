@@ -12,8 +12,8 @@ from dep_models.utils import (
     discover_models,
 )
 
-PROD_FOLDER = "models/production"
-STAGING_FOLDER = "models/staging"
+PROD_FOLDER = "items/production"
+STAGING_FOLDER = "items/staging"
 
 app = typer.Typer()
 
@@ -34,7 +34,8 @@ def render_models(
     else:
         raise ValueError("Invalid environment. Choose 'staging' or 'production'.")
 
-    out_dir.mkdir(parents=True, exist_ok=True)
+    collection_dir = out_dir / MODEL_COLLECTION_ID
+    collection_dir.mkdir(parents=True, exist_ok=True)
     collection_url = f"{base_url}/collections/{MODEL_COLLECTION_ID}"
 
     for _, model_item in discover_models():
@@ -65,8 +66,8 @@ def render_models(
         item.set_self_href(f"{collection_url}/items/{item.id}")
         item.validate()
 
-        print(f"Writing {item.id} to {out_dir}")
-        item.save_object(dest_href=out_dir / f"{item.id}.json")
+        print(f"Writing {item.id} to {collection_dir}")
+        item.save_object(dest_href=collection_dir / f"{item.id}.json")
 
 
 if __name__ == "__main__":
