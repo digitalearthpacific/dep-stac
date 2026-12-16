@@ -2,6 +2,7 @@
   "type": "Feature",
   "stac_version": "1.1.0",
   "stac_extensions": [
+    "https://stac-extensions.github.io/eo/v1.1.0/schema.json",
     "https://stac-extensions.github.io/mlm/v1.5.1/schema.json",
     "https://stac-extensions.github.io/file/v2.1.0/schema.json",
     "https://stac-extensions.github.io/processing/v1.3.0/schema.json",
@@ -69,8 +70,8 @@
   ],
   "properties": {
     "title": "DEP Aboveground Carbon Height Model (24123113h21)",
-    "description": "Traced PyTorch ConvNeXt V2 Large canopy height regression model (Delta1_model_traced.pth and training_config.cfg) used by dep-agc to estimate 10 m vegetation height from annual Sentinel-2 GeoMAD RGB imagery across the Pacific before conversion to living aboveground carbon density (t C/ha).\n\nLicense terms (embedded LICENSE.txt): Geoneon Pty Ltd retains ownership of the model and trained weights. Provided for the Digital Earth Pacific aboveground carbon project; use, modification, and redistribution are governed by the signed agreements (enquiries: legal@geoneon.com).",
-    "license": "proprietary",
+    "description": "Traced PyTorch ConvNeXt V2 Large canopy height regression model (Delta1_model_traced.pth and training_config.cfg) used by dep-agc to estimate 10 m vegetation height from annual Sentinel-2 GeoMAD RGB imagery across the Pacific before conversion to living aboveground carbon density (t C/ha).\n\nLicense:\nGeoneon AI Vegetation Model — version 24123113h21\nGeoneon Pty Ltd retains ownership of the model and trained weights. This package is provided for the Digital Earth Pacific above-ground carbon project. Use, modification and redistribution are governed by the applicable signed agreements. All other rights are reserved. Licensing enquiries: legal@geoneon.com.",
+    "license": "other",
     "keywords": [
       "aboveground carbon",
       "canopy height",
@@ -99,26 +100,13 @@
     "dep:product": "dep_s2_agc",
     "version": "24123113h21",
     "deprecated": false,
-    "bands": [
-      {
-        "name": "red",
-        "common_name": "red"
-      },
-      {
-        "name": "green",
-        "common_name": "green"
-      },
-      {
-        "name": "blue",
-        "common_name": "blue"
-      }
-    ],
     "mlm:name": "Geoneon AI Vegetation Model AGC Height",
     "mlm:architecture": "ConvNeXt V2 Large (convnextv2_large.fcmae_ft_in22k_in1k_384)",
     "mlm:tasks": [
       "regression"
     ],
     "mlm:framework": "PyTorch",
+    "mlm:framework_version": "2.7.1",
     "mlm:pretrained": true,
     "mlm:accelerator": "cuda",
     "mlm:accelerator_constrained": true,
@@ -178,10 +166,14 @@
       "PyTorch": "2.7.1"
     },
     "processing:lineage": "ConvNeXt V2 Large TorchScript model fine-tuned on 10 m canopy height patches (512x512) by Geoneon Pty Ltd (revision 24123113h21) for Digital Earth Pacific aboveground carbon production.",
-    "mlm:framework_version": "2.7.1",
     "datetime": "2024-12-31T13:21:00Z"
   },
   "links": [
+    {
+      "rel": "license",
+      "href": "https://www.geoneon.com",
+      "title": "Geoneon Pty Ltd proprietary licence (embedded LICENSE.txt; legal@geoneon.com)"
+    },
     {
       "rel": "about",
       "href": "https://github.com/digitalearthpacific/dep-agc",
@@ -229,7 +221,7 @@
       "mlm:artifact_type": "torch.jit.save",
       "file:size": 955734924,
       "file:checksum": "1220978815819297940b7589484a7112b75ab10216b25b8d4eb8eae2bac9e6c4953d",
-      "bands": [
+      "eo:bands": [
         {
           "name": "red",
           "common_name": "red"

@@ -2,13 +2,19 @@
   "type": "Collection",
   "id": "dep_ml_models",
   "stac_version": "1.1.0",
-  "description": "Catalog of trained machine learning models used to generate Digital Earth Pacific geospatial products across the Pacific region, including PyTorch deep learning models and scikit-learn random forest models.\n\nLicensing varies by model item: Digital Earth Pacific-trained models (Bathymetry, Seagrass Extent, Fiji MRD Land Cover) are licensed under CC-BY-4.0, whereas Geoneon-provided vegetation height and aboveground carbon models are proprietary under signed Geoneon-SPC licence agreements (derived raster outputs are released under CC-BY-4.0 with attribution to Geoneon).",
+  "description": "Catalog of trained machine learning models used to generate Digital Earth Pacific geospatial products across the Pacific region, including PyTorch deep learning models and scikit-learn random forest models.\n\nLicensing varies by model item: Digital Earth Pacific-trained models (Bathymetry, Seagrass Extent, Fiji MRD Land Cover) are licensed under CC-BY-4.0, whereas Geoneon-provided vegetation height and aboveground carbon models are licensed under custom Geoneon-SPC agreements (see each Item's description and license link; derived raster outputs are released under CC-BY-4.0 with attribution to Geoneon).",
   "links": [
     {
       "rel": "root",
       "href": "https://stac.digitalearthpacific.org/collections/dep_ml_models",
       "type": "application/json",
       "title": "Digital Earth Pacific Machine Learning Models"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "CC-BY-4.0 (Digital Earth Pacific-trained models)"
     },
     {
       "rel": "self",
@@ -43,7 +49,7 @@
       ]
     }
   },
-  "license": "various",
+  "license": "other",
   "keywords": [
     "machine learning",
     "models",
