@@ -21,12 +21,13 @@ RGB_BANDS = [
 
 dep_s2_vegheight_2025_12_16 = build_model_item(
     id="dep_s2_vegheight_2025-12-16",
-    title="DEP Vegetation Height Model (v2)",
+    title="Geoneon Vegetation Height Model (v2)",
     description=(
-        "Traced PyTorch ConvNeXt V2 Large canopy height regression package "
-        "(dep-veg-model-v2.zip: model_height10m.pth, reference standardization stats "
-        "traindata_hist_quantile_mean_std.pkl, and Pacific GADM/OSM land masks) used by "
-        "dep-veg to estimate quarterly 10 m vegetation height across the Pacific.\n\n"
+        "Proprietary ConvNeXt V2 Large vegetation height regression model "
+        "independently developed and trained by Geoneon Pty Ltd. "
+        "The dep-veg workflow applies this model to quarterly Copernicus "
+        "Sentinel-2 cloudless RGB mosaics to estimate vegetation height "
+        "at 10 m spatial resolution across the Pacific.\n\n"
         "License:\n"
         "Geoneon AI Licence Agreement (FINAL_Geoneon-SPC-AI-Licence-Agreement_20250831.pdf):\n"
         "Geoneon Pty Ltd retains full ownership and Intellectual Property Rights over the "
@@ -55,7 +56,7 @@ dep_s2_vegheight_2025_12_16 = build_model_item(
     keywords=["vegetation height", "canopy height", "PyTorch", "ConvNeXt V2", "Sentinel-2"],
     providers=[GEONEON_PROVIDER, DEP_PROVIDER_PROCESSOR_HOST],
     mlm={
-        "mlm:name": "Geoneon AI Vegetation Model Canopy Height v2",
+        "mlm:name": "Geoneon Vegetation Height Model v2",
         "mlm:architecture": "ConvNeXt V2 Large (convnextv2_large.fcmae_ft_in22k_in1k_384)",
         "mlm:tasks": ["regression"],
         "mlm:framework": "PyTorch",
@@ -76,18 +77,20 @@ dep_s2_vegheight_2025_12_16 = build_model_item(
         ],
         "mlm:output": [
             regression_output(
-                "Canopy height",
-                "Normalized 10 m vegetation canopy height in metres; post-processed as "
-                "clamp(out * 60, min=1) - 1.",
+                "Vegetation height",
+                "Normalized vegetation height prediction at 10 m spatial resolution, "
+                "post-processed as clamp(out * 60, min=1) - 1 to yield height in metres.",
                 spatial_size=512,
             )
         ],
     },
-    processing_software={"dep-veg": "1.0.2-alpha", "PyTorch": "2.8.0"},
+    processing_software={"PyTorch": "2.8.0"},
     processing_lineage=(
-        "Geoneon AI Vegetation Model TorchScript weights packaged as dep-veg-model-v2.zip "
-        "with training standardization statistics and combined GADM/OSM Pacific land "
-        "polygons for dep-veg."
+        "Proprietary ConvNeXt V2 Large vegetation height regression model "
+        "independently developed and trained by Geoneon Pty Ltd prior to "
+        "its integration into the Digital Earth Pacific vegetation height workflow. "
+        "Packaged with training standardization statistics and combined "
+        "GADM/OSM Pacific land polygons for dep-veg."
     ),
     asset=model_asset(
         "dep_s2_vegheight/models/dep-veg-model-v2.zip",

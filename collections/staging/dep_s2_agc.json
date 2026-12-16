@@ -14,7 +14,7 @@
       "rel": "derived_from",
       "href": "https://stac.staging.digitalearthpacific.io/collections/dep_ml_models/items/dep_s2_agc_2024-12-31",
       "type": "application/geo+json",
-      "title": "ML Model: DEP Aboveground Carbon Height Model (24123113h21)"
+      "title": "ML Model: Geoneon Vegetation Height Model (24123113h21)"
     },
     {
       "rel": "self",

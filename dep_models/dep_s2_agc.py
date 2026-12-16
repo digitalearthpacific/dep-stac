@@ -21,12 +21,14 @@ RGB_BANDS = [
 
 dep_s2_agc_2024_12_31 = build_model_item(
     id="dep_s2_agc_2024-12-31",
-    title="DEP Aboveground Carbon Height Model (24123113h21)",
+    title="Geoneon Vegetation Height Model (24123113h21)",
     description=(
-        "Traced PyTorch ConvNeXt V2 Large canopy height regression model "
-        "(Delta1_model_traced.pth and training_config.cfg) used by dep-agc to estimate "
-        "10 m vegetation height from annual Sentinel-2 GeoMAD RGB imagery across the Pacific "
-        "before conversion to living aboveground carbon density (t C/ha).\n\n"
+        "Proprietary ConvNeXt V2 Large vegetation height regression model "
+        "independently developed and trained by Geoneon Pty Ltd. "
+        "The dep-agc workflow applies this model to annual Sentinel-2 GeoMAD "
+        "RGB composites to estimate vegetation height at 10 m spatial resolution "
+        "across the Pacific. Vegetation height estimates are subsequently converted "
+        "to living aboveground carbon density (t C/ha) by the dep-agc workflow.\n\n"
         "License:\n"
         "Geoneon AI Vegetation Model — version 24123113h21\n"
         "Geoneon Pty Ltd retains ownership of the model and trained weights. This package is "
@@ -48,7 +50,7 @@ dep_s2_agc_2024_12_31 = build_model_item(
     keywords=["aboveground carbon", "canopy height", "PyTorch", "ConvNeXt V2", "Sentinel-2"],
     providers=[GEONEON_PROVIDER, DEP_PROVIDER_PROCESSOR_HOST],
     mlm={
-        "mlm:name": "Geoneon AI Vegetation Model AGC Height",
+        "mlm:name": "Geoneon Vegetation Height Model 24123113h21",
         "mlm:architecture": "ConvNeXt V2 Large (convnextv2_large.fcmae_ft_in22k_in1k_384)",
         "mlm:tasks": ["regression"],
         "mlm:framework": "PyTorch",
@@ -69,19 +71,20 @@ dep_s2_agc_2024_12_31 = build_model_item(
         ],
         "mlm:output": [
             regression_output(
-                "Canopy height",
-                "Normalized 10 m vegetation height prediction; post-processed as "
-                "clamp(out * 60, min=1) - 1 to yield height in metres, then converted "
-                "to aboveground carbon density (t C/ha) in dep-agc.",
+                "Vegetation height",
+                "Normalized vegetation height prediction at 10 m spatial resolution, "
+                "post-processed as clamp(out * 60, min=1) - 1 to yield height in metres. "
+                "Carbon density estimation is performed separately by dep-agc.",
                 spatial_size=512,
             )
         ],
     },
-    processing_software={"dep-agc": "0.1.0", "PyTorch": "2.7.1"},
+    processing_software={"PyTorch": "2.7.1"},
     processing_lineage=(
-        "ConvNeXt V2 Large TorchScript model fine-tuned on 10 m canopy height patches "
-        "(512x512) by Geoneon Pty Ltd (revision 24123113h21) for Digital Earth Pacific "
-        "aboveground carbon production."
+        "Proprietary ConvNeXt V2 Large vegetation height regression model "
+        "independently developed and trained by Geoneon Pty Ltd "
+        "(revision 24123113h21) prior to its integration into "
+        "the Digital Earth Pacific aboveground carbon workflow."
     ),
     asset=model_asset(
         "dep_s2_agc/models/dep-agc-model-24123113h21.zip",
