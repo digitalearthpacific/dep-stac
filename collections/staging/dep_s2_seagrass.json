@@ -27,6 +27,12 @@
       "wms:dimensions": {}
     },
     {
+      "rel": "derived_from",
+      "href": "https://stac.staging.digitalearthpacific.io/collections/dep_ml_models/items/dep_s2_seagrass_2025-09-11",
+      "type": "application/geo+json",
+      "title": "ML Model: DEP Seagrass Extent Random Forest (2025-09-11)"
+    },
+    {
       "rel": "self",
       "href": "https://stac.staging.digitalearthpacific.io/collections/dep_s2_seagrass",
       "type": "application/json"

@@ -25,6 +25,12 @@
       "wms:dimensions": {}
     },
     {
+      "rel": "derived_from",
+      "href": "https://stac.staging.digitalearthpacific.io/collections/dep_ml_models/items/dep_s2_vegheight_2025-12-16",
+      "type": "application/geo+json",
+      "title": "ML Model: DEP Vegetation Height Model (v2)"
+    },
+    {
       "rel": "self",
       "href": "https://stac.staging.digitalearthpacific.io/collections/dep_s2_vegheight",
       "type": "application/json"

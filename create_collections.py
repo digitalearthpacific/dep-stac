@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 
+import copy
 from pathlib import Path
 
 import typer
@@ -97,7 +98,13 @@ def render_collections(
     out_dir = Path(PROD_FOLDER) if is_prod else Path(STAGING_FOLDER)
 
     for collection in all_collections:
-        collection = collection.clone()
+        collection = copy.deepcopy(collection)
+        if not is_prod:
+            prod_prefix = f"{PRODUCTION_URL}/collections/"
+            staging_prefix = f"{STAGING_URL}/collections/"
+            for link in collection.links:
+                if isinstance(link.target, str) and link.target.startswith(prod_prefix):
+                    link.target = link.target.replace(prod_prefix, staging_prefix, 1)
         if is_prod:
             # Drop staging-only collection assets (e.g. dep-public-staging GeoParquet mirrors)
             for key in [

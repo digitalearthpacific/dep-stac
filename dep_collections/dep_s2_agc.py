@@ -2,7 +2,7 @@ from datetime import datetime, timezone
 
 from pystac import Asset, Collection, Extent, MediaType, Provider, SpatialExtent, Summaries, TemporalExtent
 
-from dep_collections.utils import ITEM_ASSETS_EXTENSION, RASTER_EXTENSION
+from dep_collections.utils import ITEM_ASSETS_EXTENSION, RASTER_EXTENSION, model_item_link
 
 
 dep_s2_agc = Collection(
@@ -76,4 +76,11 @@ dep_s2_agc.add_asset(
         media_type="application/vnd.apache.parquet",
         roles=["collection-mirror"],
     ),
+)
+
+dep_s2_agc.add_link(
+    model_item_link(
+        "dep_s2_agc_2024-12-31",
+        "ML Model: DEP Aboveground Carbon Height Model (24123113h21)",
+    )
 )
