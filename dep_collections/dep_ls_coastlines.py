@@ -39,18 +39,25 @@ dep_ls_coastlines = Collection(
     ],
     assets={
         "geopackage": Asset(
-            href="https://s3.us-west-2.amazonaws.com/dep-public-data/dep_ls_coastlines/dep_ls_coastlines_0-7-0-55.gpkg",
+            href="https://s3.us-west-2.amazonaws.com/dep-public-data/dep_ls_coastlines/dep_ls_coastlines_0.9.1.gpkg",
             title="Landsat Coastlines Geopackage",
             description="Geopackage containing annual coastline data derived from Landsat imagery.",
             roles=["data"],
             media_type=MediaType.GEOPACKAGE,
         ),
         "pmtiles": Asset(
-            href="https://s3.us-west-2.amazonaws.com/dep-public-data/dep_ls_coastlines/dep_ls_coastlines_0-7-0-55.pmtiles",
+            href="https://s3.us-west-2.amazonaws.com/dep-public-data/dep_ls_coastlines/dep_ls_coastlines_0.9.1.pmtiles",
             title="Landsat Coastlines PMTiles",
             description="PMTiles file containing annual coastline data derived from Landsat imagery.",
             roles=["data"],
             media_type="application/vnd.pmtiles",
+        ),
+        "source-items": Asset(
+            href="https://s3.us-west-2.amazonaws.com/dep-public-data/dep_ls_coastlines/dep_ls_coastlines_0.9.1_source-items.parquet",
+            title="Landsat Coastlines Source Items",
+            description="STAC GeoParquet file listing the Landsat items the coastlines were made from.",
+            roles=["metadata"],
+            media_type="application/vnd.apache.parquet",
         ),
     },
 )
